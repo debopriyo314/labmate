@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
+import PwaControls from "./PwaControls";
 
 function Navbar() {
   return (
@@ -17,6 +18,7 @@ function Navbar() {
           <NavLink to="/materials">Materials</NavLink>
           <NavLink to="/formula-book">Formula Book</NavLink>
           <NavLink to="/records">Records</NavLink>
+          <PwaControls />
         </div>
       </div>
     </nav>

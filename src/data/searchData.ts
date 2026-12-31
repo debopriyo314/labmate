@@ -43,6 +43,13 @@ export const searchData: SearchItem[] = [
     keywords: ["manual", "practical", "experiment", "lab"],
   },
   {
+    id: "materials",
+    title: "Materials",
+    path: "/materials",
+    type: "page",
+    keywords: ["materials", "practicals", "notes", "semester", "study", "resources", "google drive"],
+  },
+  {
     id: "records",
     title: "Records",
     path: "/records",

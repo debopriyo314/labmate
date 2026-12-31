@@ -4,14 +4,14 @@
 
 ### Your Complete Physics Companion
 
-A modern web application designed to help Physics students with laboratory calculations, formula reference, and essential academic tools.
+A web-based physics laboratory and learning companion for students — calculate, explore formulas, and access semester-wise study resources in one place.
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Firebase](https://img.shields.io/badge/Firebase-Hosting-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
 
-🌐 **Live Demo:** https://physics-labmate.web.app
+**[🌐 Live Website](https://physics-labmate.web.app/) · [📚 Study Materials](https://physics-labmate.web.app/materials) · [🧮 Lab Tools](https://physics-labmate.web.app/tools)**
 
 </div>
 
@@ -19,15 +19,11 @@ A modern web application designed to help Physics students with laboratory calcu
 
 ## 📖 About
 
-LabMate is an all-in-one physics companion built to simplify practical laboratory work and learning.
+LabMate simplifies physics practical work and academic learning with laboratory calculators, a searchable formula book, and a dedicated materials library. It is designed to give physics students convenient access to the tools and resources they need throughout their course.
 
-Whether you're solving measurements with a Vernier Caliper, converting units, calculating experimental error, or searching for a physics formula, LabMate brings everything together in one clean and intuitive interface.
+## ✨ Features
 
----
-
-# ✨ Features
-
-## 🧮 Physics Calculators
+### 🧮 Physics Calculators
 
 - Vernier Caliper Calculator
 - Screw Gauge Calculator
@@ -36,195 +32,156 @@ Whether you're solving measurements with a Vernier Caliper, converting units, ca
 - Unit Converter
 - Percentage Error Calculator
 
----
+[Explore lab tools →](https://physics-labmate.web.app/tools)
 
-## 📖 Formula Book
+### 📖 Formula Book
 
-- 180+ Physics formulas
-- Instant search
-- Organized by topics
-- Beautiful mathematical formatting
+- 180+ physics formulas, organized by topic
+- Instant formula search
+- Mathematical notation rendered with KaTeX
 
----
+[Open Formula Book →](https://physics-labmate.web.app/formula-book)
 
-## 🔍 Smart Search
+### 📚 Materials Library
 
-Quickly search for:
+A dedicated section for physics practicals, study notes, and academic resources.
 
-- Calculators
-- Tools
-- Formula Book
+- Semester-wise organization from Semester 1 to Semester 8
+- Direct access to Google Drive folders
+- A single link to the complete physics materials library
+- New files added to the existing shared folders are accessible without updating the website
+- Responsive navigation from desktop and mobile devices
 
-and navigate instantly.
+[Browse study materials →](https://physics-labmate.web.app/materials)
 
----
+### 🔍 Smart Search
 
-## 📊 Records
+Quickly find calculators, tools, the Formula Book, Materials, and other pages directly from the homepage.
 
-A clean records interface prepared for future calculation history support.
+### 📊 Records
 
----
+A records interface prepared for future calculation history support.
 
-# 📸 Screenshots
+### 📄 Lab Manuals
 
-## 🏠 Home
-
-> Add screenshot here
-
-```
-screenshots/home.png
-```
+A dedicated page reserved for future laboratory manuals.
 
 ---
 
-## 🧮 Tools
+## 🛠 Tech Stack
 
-> Add screenshot here
+| Technology | Purpose |
+| --- | --- |
+| React & TypeScript | Application and UI |
+| Tailwind CSS | Responsive styling |
+| React Router | Page navigation |
+| KaTeX | Mathematical formatting |
+| Lucide React | Interface icons |
+| Vite | Development and production builds |
+| Firebase Hosting | Website hosting |
+| Google Drive | Academic resource storage |
 
-```
-screenshots/tools.png
-```
+## 🚀 Getting Started
 
----
+### Prerequisites
 
-## 📖 Formula Book
+- Node.js and npm
+- Git
 
-> Add screenshot here
-
-```
-screenshots/formulabook.png
-```
-
----
-
-## 📊 Records
-
-> Add screenshot here
-
-```
-screenshots/records.png
-```
-
----
-
-# 🛠 Tech Stack
-
-- React
-- TypeScript
-- Tailwind CSS
-- React Router
-- KaTeX
-- Firebase Hosting
-- Vite
-
----
-
-# 🚀 Installation
-
-Clone the repository
+### Installation
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/LabMate.git
-```
-
-Navigate to the project
-
-```bash
-cd LabMate
-```
-
-Install dependencies
-
-```bash
+git clone https://github.com/debopriyo314/labmate.git
+cd labmate
 npm install
-```
-
-Run locally
-
-```bash
 npm run dev
 ```
 
-Build the project
+Open the local URL displayed in the terminal.
+
+### Production build
 
 ```bash
 npm run build
 ```
 
----
+The production files are generated in the `dist/` directory.
 
-# 📂 Project Structure
+### Code quality
+
+```bash
+npm run lint
+```
+
+## 📂 Project Structure
 
 ```text
 src/
-│
 ├── assets/
 ├── components/
-│
+│   ├── common/
+│   ├── formulas/
+│   ├── home/
+│   └── tools/
 ├── data/
 │   ├── formulas/
-│   └── searchData.ts
-│
+│   ├── features.ts
+│   ├── formulas.ts
+│   ├── searchData.ts
+│   └── tools.ts
 ├── layouts/
 ├── pages/
+│   ├── Home.tsx
+│   ├── Tools.tsx
+│   ├── FormulaBook.tsx
+│   ├── Materials.tsx
+│   ├── Manuals.tsx
+│   └── Records.tsx
+├── utils/
 ├── App.tsx
+├── index.css
 └── main.tsx
 ```
 
----
+## 🎯 Roadmap
 
-# 🎯 Roadmap
+- [x] Physics calculators
+- [x] Searchable Formula Book
+- [x] Semester-wise Materials library with Google Drive integration
+- [ ] Dark mode
+- [ ] Calculation history
+- [ ] Practical manuals
+- [ ] Favourite formulas
+- [ ] Expanded universal search
+- [ ] Progressive Web App (PWA)
 
-Upcoming features planned for future releases:
+## 🤝 Contributing
 
-- 🌙 Dark Mode
-- 📊 Calculation History
-- 📄 Practical Manuals
-- ⭐ Favourite Formulas
-- 🔍 Universal Search
-- 📱 Progressive Web App (PWA)
+Ideas, improvements, and bug reports are welcome.
 
----
+- [Open an issue](https://github.com/debopriyo314/labmate/issues)
+- Submit a pull request with your proposed changes.
 
-# 🤝 Contributing
+## 👨‍💻 Developer
 
-Contributions, ideas and suggestions are welcome.
-
-If you find a bug or have an idea for improving LabMate, feel free to open an Issue or submit a Pull Request.
-
----
-
-# 👨‍💻 Developer
-
-## Debopriya Mandal
+**Debopriya Mandal**
 
 B.Sc. Physics Student
 
-Interested in
+Interested in physics, software development, educational technology, and web applications.
 
-- Physics
-- Software Development
-- Educational Technology
-- Web Applications
+[GitHub profile](https://github.com/debopriyo314)
 
-GitHub:
+## 📄 License
 
-```
-https://github.com/YOUR_GITHUB_USERNAME
-```
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
+MIT — as declared by the project. A standalone LICENSE file is not currently included.
 
 ---
 
 <div align="center">
 
-### ⭐ If you found LabMate useful, consider giving this repository a star!
+**⭐ If you find LabMate useful, consider starring the repository!**
 
-Made with ❤️ for Physics Students.
+Made with ❤️ for physics students.
 
 </div>

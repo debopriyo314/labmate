@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Tools from "./pages/Tools";
 import FormulaBook from "./pages/FormulaBook";
 import Manuals from "./pages/Manuals";
+import Materials from "./pages/Materials";
 import Records from "./pages/Records";
 
 import VernierCalculator from "./pages/VernierCalculator";
@@ -28,6 +29,7 @@ function App() {
           <Route path="/tools" element={<Tools />} />
           <Route path="/formula-book" element={<FormulaBook />} />
           <Route path="/manuals" element={<Manuals />} />
+          <Route path="/materials" element={<Materials />} />
           <Route path="/records" element={<Records />} />
 
           {/* Tools */}

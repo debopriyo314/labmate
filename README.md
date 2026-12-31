@@ -54,6 +54,15 @@ A dedicated section for physics practicals, study notes, and academic resources.
 
 [Browse study materials →](https://physics-labmate.web.app/materials)
 
+### 📱 Installable Web App (PWA)
+
+- Install LabMate from a supported browser, without an app store.
+- Use calculators and the Formula Book offline after the first complete online load.
+- New versions are downloaded by the service worker and an update button appears when ready.
+- Google Drive materials require an internet connection.
+
+The production build generates a versioned service worker in `dist/sw.js`. To test installation and offline mode locally, run `npm run build` followed by `npm run preview`; service workers are not registered in development mode.
+
 ### 🔍 Smart Search
 
 Quickly find calculators, tools, the Formula Book, Materials, and other pages directly from the homepage.
@@ -153,7 +162,7 @@ src/
 - [ ] Practical manuals
 - [ ] Favourite formulas
 - [ ] Expanded universal search
-- [ ] Progressive Web App (PWA)
+- [x] Progressive Web App (PWA)
 
 ## 🤝 Contributing
 

@@ -1,3 +1,4 @@
+import { LibraryBig } from "lucide-react";
 import SearchBar from "../common/SearchBar";
 import FeatureCard from "../common/FeatureCard";
 import { features } from "../../data/features";
@@ -38,6 +39,14 @@ function Hero() {
             />
           );
         })}
+        <div className="md:col-span-2">
+          <FeatureCard
+            title="Materials"
+            description="Access physics practicals, study notes and academic resources."
+            icon={<LibraryBig size={32} />}
+            path="/materials"
+          />
+        </div>
       </div>
     </section>
   );

@@ -140,7 +140,7 @@ if (physicsMode && value in physicsConstants) {
   };
 
   return (
-    <section className="mx-auto max-w-md px-6 pt-28 pb-16">
+    <section className="mx-auto max-w-md px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
         <h1 className="mb-6 text-center text-3xl font-bold">🧮 Scientific Calculator</h1>
 

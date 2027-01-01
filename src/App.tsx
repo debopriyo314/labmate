@@ -1,11 +1,10 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
 
 import Home from "./pages/Home";
 import Tools from "./pages/Tools";
 import FormulaBook from "./pages/FormulaBook";
-import Manuals from "./pages/Manuals";
 import Materials from "./pages/Materials";
 import Records from "./pages/Records";
 
@@ -29,7 +28,7 @@ function App() {
           {/* Main Pages */}
           <Route path="/tools" element={<Tools />} />
           <Route path="/formula-book" element={<FormulaBook />} />
-          <Route path="/manuals" element={<Manuals />} />
+          <Route path="/manuals" element={<Navigate to="/materials" replace />} />
           <Route path="/materials" element={<Materials />} />
           <Route path="/records" element={<Records />} />
 

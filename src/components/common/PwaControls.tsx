@@ -112,7 +112,7 @@ export default function PwaControls() {
 
   if (installed && !waiting) return null;
   return (
-    <div className="relative flex flex-wrap items-center gap-2">
+    <div className="relative flex max-w-[57vw] flex-wrap items-center justify-end gap-2 lg:max-w-none">
       {!installed && (
         <button type="button" onClick={() => void install()} aria-expanded={help}
           className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
@@ -126,7 +126,7 @@ export default function PwaControls() {
         </button>
       )}
       {help && !installed && (
-        <div className="absolute left-0 top-full sm:left-auto sm:right-0 z-50 mt-2 w-64 max-w-[85vw] rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-lg">
+        <div className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[85vw] rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-lg">
           <p className="font-semibold text-slate-900">Install from your browser</p>
           <p className="mt-2">On Android or desktop, open the browser menu and look for Install app or Add to Home screen. On iPhone or iPad, use Safari's Share menu and Add to Home Screen.</p>
           <button type="button" onClick={() => setHelp(false)} className="mt-3 font-medium text-blue-600">Close</button>
@@ -135,3 +135,4 @@ export default function PwaControls() {
     </div>
   );
 }
+

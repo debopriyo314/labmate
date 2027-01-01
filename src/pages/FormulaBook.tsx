@@ -36,11 +36,11 @@ function FormulaBook() {
         );
 
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-28 pb-16">
+    <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
       {/* Header */}
-      <div className="text-center">
-        <h1 className="text-5xl font-bold text-slate-900">
-          📖 Formula Book
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Formula Book
         </h1>
 
         <p className="mt-4 text-lg text-slate-600">
@@ -52,7 +52,8 @@ function FormulaBook() {
       <div className="relative mt-10">
         <input
           type="text"
-          placeholder="🔍 Search by formula name, keyword or symbol..."
+          aria-label="Search physics formulas"
+          placeholder="Search by formula name, keyword or symbol..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="w-full rounded-2xl border border-slate-300 bg-white p-4 text-lg shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"

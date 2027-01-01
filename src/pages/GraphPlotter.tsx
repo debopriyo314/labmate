@@ -88,7 +88,7 @@ export default function GraphPlotter() {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6">
+    <section className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
       <Link to="/tools" className="text-sm font-semibold text-blue-600 hover:underline">← Lab Tools</Link>
       <header className="mt-4 mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -102,12 +102,12 @@ export default function GraphPlotter() {
       </header>
       {isExample && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Sample data for demonstration only. Replace it with your measured readings before reporting an experiment.</p>}
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <h2 className="text-lg font-semibold text-slate-900">Observations</h2>
             <p className="mt-1 text-sm text-slate-500">Enter X and Y. Uncertainties (±X and ±Y) are optional, in the same units as the readings. Scientific notation is accepted.</p>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[345px] table-fixed border-collapse text-sm">
+              <table className="w-full min-w-[300px] table-fixed border-collapse text-sm">
                 <thead className="text-left text-slate-600">
                   <tr><th scope="col" className="w-7">#</th>{["X", "Y", "±X", "±Y"].map(name => <th scope="col" key={name} className="px-1 pb-2">{name}</th>)}<th scope="col" className="w-9"><span className="sr-only">Remove</span></th></tr>
                 </thead>
@@ -148,7 +148,7 @@ export default function GraphPlotter() {
               <h2 className="text-lg font-semibold text-slate-900">Graph preview</h2>
               <span className="text-sm text-slate-500">{invalid.length ? "Invalid observations" : points.length + " observations"}</span>
             </div>
-            <div className="overflow-x-auto"><canvas ref={canvas} width={1600} height={1000} className="h-auto w-full min-w-[540px] rounded-lg border border-slate-200" role="img" aria-label={title + "; " + yLabel + " versus " + xLabel + "; " + (invalid.length ? "invalid observations" : points.length + " observations")} /></div>
+            <div className="overflow-x-auto"><canvas ref={canvas} width={1600} height={1000} className="h-auto w-full rounded-lg border border-slate-200" role="img" aria-label={title + "; " + yLabel + " versus " + xLabel + "; " + (invalid.length ? "invalid observations" : points.length + " observations")} /></div>
             <div className="mt-4 flex flex-wrap gap-2">
               <button className={primaryClass} onClick={download} disabled={!valid}>Download PNG</button>
               <button className={buttonClass} onClick={printGraph} disabled={!valid}>Print / Save PDF</button>

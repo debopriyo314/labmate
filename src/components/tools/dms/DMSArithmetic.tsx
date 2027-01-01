@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRecordSaver } from "../../../utils/useRecordSaver";
 
 import CalculatorCard from "../CalculatorCard";
 import InputField from "../InputField";
@@ -22,6 +23,7 @@ function DMSArithmetic() {
   const [m2, setM2] = useState("");
   const [s2, setS2] = useState("");
 
+  const records = useRecordSaver();
   const [result, setResult] = useState<{
     degrees: number;
     minutes: number;
@@ -61,6 +63,8 @@ function DMSArithmetic() {
           );
 
     setResult(answer);
+    if ([answer.degrees, answer.minutes, answer.seconds].every(Number.isFinite)) records.save({ kind: "calculation", tool: "dms", title: "DMS Arithmetic", detail: `${d1}° ${m1}′ ${s1}″ ${operation === "add" ? "+" : "−"} ${d2}° ${m2}′ ${s2}″`, result: `${answer.degrees}° ${answer.minutes}′ ${answer.seconds}″` });
+    else records.clearStatus();
   };
 
   const reset = () => {
@@ -75,6 +79,7 @@ function DMSArithmetic() {
     setOperation("add");
 
     setResult(null);
+    records.clearStatus();
   };
 
   return (
@@ -147,7 +152,7 @@ function DMSArithmetic() {
       </CalculatorCard>
 
       {result && (
-        <ResultCard
+        <ResultCard recordStatus={records.status}
           formula={
             operation === "add"
               ? "Angle A + Angle B"

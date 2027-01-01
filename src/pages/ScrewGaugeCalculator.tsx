@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRecordSaver } from "../utils/useRecordSaver";
 
 import CalculatorCard from "../components/tools/CalculatorCard";
 import InputField from "../components/tools/InputField";
@@ -10,6 +11,7 @@ function ScrewGaugeCalculator() {
   const [psr, setPsr] = useState("");
   const [csr, setCsr] = useState("");
   const [leastCount, setLeastCount] = useState("0.01");
+  const records = useRecordSaver();
   const [result, setResult] = useState<number | null>(null);
 
   const calculateReading = () => {
@@ -25,6 +27,8 @@ function ScrewGaugeCalculator() {
     );
 
     setResult(reading);
+    if (Number.isFinite(reading)) records.save({ kind: "calculation", tool: "screw-gauge", title: "Screw Gauge", detail: `PSR: ${psr} mm · CSR: ${csr} · Least count: ${leastCount} mm`, result: `${reading.toFixed(2)} mm` });
+    else records.clearStatus();
   };
 
   const resetCalculator = () => {
@@ -32,6 +36,7 @@ function ScrewGaugeCalculator() {
     setCsr("");
     setLeastCount("0.01");
     setResult(null);
+    records.clearStatus();
   };
 
   return (
@@ -97,7 +102,7 @@ function ScrewGaugeCalculator() {
       </CalculatorCard>
 
       {result !== null && (
-        <ResultCard
+        <ResultCard recordStatus={records.status}
   formula="Reading = PSR + (CSR × Least Count)"
   calculation={`${psr} + (${csr} × ${leastCount})`}
   resultContent={

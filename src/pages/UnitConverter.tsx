@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useRecordSaver } from "../utils/useRecordSaver";
+import RecordStatus from "../components/tools/RecordStatus";
 
 const unitData = {
   Length: {
@@ -47,6 +49,7 @@ const unitData = {
 };
 
 function UnitConverter() {
+  const records = useRecordSaver();
   const [category, setCategory] = useState("Length");
   const [fromUnit, setFromUnit] = useState("mm");
   const [toUnit, setToUnit] = useState("cm");
@@ -57,10 +60,10 @@ function UnitConverter() {
       ? ["°C", "°F", "K"]
       : unitData[category as keyof typeof unitData].units;
 
-  useEffect(() => {
-    setFromUnit(currentUnits[0]);
-    setToUnit(currentUnits[1]);
-  }, [category]);
+  function changeCategory(next: string) {
+    const units = next === "Temperature" ? ["°C", "°F", "K"] : unitData[next as keyof typeof unitData].units;
+    setCategory(next); setFromUnit(units[0]); setToUnit(units[1]); records.clearStatus();
+  }
 
   const convert = () => {
     const num = parseFloat(value);
@@ -105,6 +108,8 @@ function UnitConverter() {
     return Number(result.toFixed(6)).toString();
   };
 
+  const converted = convert();
+
   return (
     <section className="mx-auto max-w-xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
@@ -121,7 +126,7 @@ function UnitConverter() {
 
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            onChange={(e) => changeCategory(e.target.value)}
             className="w-full rounded-xl border border-slate-300 p-3"
           >
             <option>Length</option>
@@ -141,7 +146,7 @@ function UnitConverter() {
 
           <select
             value={fromUnit}
-            onChange={(e) => setFromUnit(e.target.value)}
+            onChange={(e) => { setFromUnit(e.target.value); records.clearStatus(); }}
             className="w-full rounded-xl border border-slate-300 p-3"
           >
             {currentUnits.map((unit) => (
@@ -158,7 +163,7 @@ function UnitConverter() {
 
           <select
             value={toUnit}
-            onChange={(e) => setToUnit(e.target.value)}
+            onChange={(e) => { setToUnit(e.target.value); records.clearStatus(); }}
             className="w-full rounded-xl border border-slate-300 p-3"
           >
             {currentUnits.map((unit) => (
@@ -176,7 +181,7 @@ function UnitConverter() {
           <input
             type="number"
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => { setValue(e.target.value); records.clearStatus(); }}
             placeholder="Enter value"
             className="w-full rounded-xl border border-slate-300 p-3"
           />
@@ -189,9 +194,11 @@ function UnitConverter() {
           </p>
 
           <h2 className="mt-2 text-3xl font-bold text-blue-600">
-            {convert() || "--"} {value && toUnit}
+            {converted || "--"} {value && toUnit}
           </h2>
         </div>
+        <button className="mt-4 w-full rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50" disabled={!converted || !Number.isFinite(Number(converted))} onClick={() => records.save({ kind: "calculation", tool: "unit-converter", title: category + " Conversion", detail: value + " " + fromUnit + " → " + toUnit, result: converted + " " + toUnit })}>Save to My Records</button>
+        <RecordStatus status={records.status} />
 
       </div>
     </section>

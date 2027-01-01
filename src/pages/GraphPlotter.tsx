@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { readRecords } from "../utils/records";
+import type { GraphSnapshot } from "../utils/records";
+import { useRecordSaver } from "../utils/useRecordSaver";
+import RecordStatus from "../components/tools/RecordStatus";
 import { emptyReading, fields, formatNumber, linearFit, parsePasted, parseReadings } from "../utils/graph";
 import type { InputReading } from "../utils/graph";
 import { drawGraph } from "../utils/drawGraph";
@@ -17,14 +21,25 @@ const example = [
 ];
 
 export default function GraphPlotter() {
-  const [rows, setRows] = useState<InputReading[]>(blankRows);
-  const [title, setTitle] = useState("Experimental graph");
-  const [xLabel, setXLabel] = useState("X");
-  const [yLabel, setYLabel] = useState("Y");
-  const [mode, setMode] = useState("fit");
+  const location = useLocation();
+  const [restored] = useState(() => {
+    const id = new URLSearchParams(location.search).get("record");
+    if (!id) return { graph: null, error: "" };
+    try {
+      const record = readRecords().find(record => record.id === id && record.kind === "graph");
+      if (record?.kind === "graph") return { graph: record.graph, error: "" };
+    } catch { /* Keep the original data untouched. */ }
+    return { graph: null, error: "The saved graph could not be loaded on this device." };
+  });
+  const records = useRecordSaver();
+  const [rows, setRows] = useState<InputReading[]>(() => restored.graph?.rows ?? blankRows());
+  const [title, setTitle] = useState(restored.graph?.title ?? "Experimental graph");
+  const [xLabel, setXLabel] = useState(restored.graph?.xLabel ?? "X");
+  const [yLabel, setYLabel] = useState(restored.graph?.yLabel ?? "Y");
+  const [mode, setMode] = useState<GraphSnapshot["mode"]>(restored.graph?.mode ?? "fit");
   const [paste, setPaste] = useState("");
   const [message, setMessage] = useState("");
-  const [isExample, setIsExample] = useState(false);
+  const [isExample, setIsExample] = useState(restored.graph?.isExample ?? false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const { points, invalid } = parseReadings(rows);
   const valid = points.length > 0 && invalid.length === 0;
@@ -41,24 +56,32 @@ export default function GraphPlotter() {
     try {
       const imported = parsePasted(paste);
       if (rows.some(row => fields.some(field => row[field].trim())) && !window.confirm("Replace the current observations with the pasted data?")) return;
-      setRows(imported); setPaste(""); setMessage("Imported " + imported.length + " observations."); setIsExample(false);
+      records.clearStatus(); setRows(imported); setPaste(""); setMessage("Imported " + imported.length + " observations."); setIsExample(false);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to import data.");
     }
   }
   function changeRow(i: number, field: keyof InputReading, value: string) {
+    records.clearStatus();
     setRows(previous => previous.map((row, index) => index === i ? { ...row, [field]: value } : row));
     setMessage("");
   }
   function loadExample() {
     if (rows.some(row => fields.some(field => row[field].trim())) && !window.confirm("Replace the current observations with sample data?")) return;
+    records.clearStatus();
     setRows(example.map(row => ({ ...row }))); setTitle("Ohm's law — sample data");
     setXLabel("Current I (A)"); setYLabel("Voltage V (V)"); setMode("fit"); setIsExample(true); setMessage("");
   }
   function reset() {
     if (rows.some(row => fields.some(field => row[field].trim())) && !window.confirm("Clear the current observations and graph?")) return;
+    records.clearStatus();
     setRows(blankRows()); setTitle("Experimental graph"); setXLabel("X"); setYLabel("Y"); setMode("fit");
     setMessage(""); setPaste(""); setIsExample(false);
+  }
+  function saveGraph() {
+    if (!valid) return;
+    const result = fit ? `Slope: ${formatNumber(fit.slope)} · R²: ${fit.r2 === null ? "undefined" : formatNumber(fit.r2)}` : `${points.length} observations`;
+    records.save({ kind: "graph", tool: "graph-plotter", title: title.trim() || "Experimental graph", detail: `${yLabel || "Y"} vs ${xLabel || "X"} · ${points.length} observations · ${mode}` + (fit ? ` · Intercept: ${formatNumber(fit.intercept)}` : ""), result, graph: { rows, title, xLabel, yLabel, mode, isExample } });
   }
   function download() {
     if (!canvas.current || !valid) return;
@@ -100,6 +123,7 @@ export default function GraphPlotter() {
           <button className={buttonClass} onClick={reset}>Reset</button>
         </div>
       </header>
+      {restored.error && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{restored.error}</p>}
       {isExample && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Sample data for demonstration only. Replace it with your measured readings before reporting an experiment.</p>}
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="min-w-0 space-y-5">
@@ -116,13 +140,13 @@ export default function GraphPlotter() {
                     <tr key={i} className={invalid.includes(i + 1) ? "bg-red-50" : ""}>
                       <td className="text-xs text-slate-500">{i + 1}</td>
                       {fields.map(field => <td key={field} className="px-0.5 py-1"><input type="text" aria-label={"Row " + (i + 1) + " " + field} className={inputClass + " !px-1.5"} value={row[field]} onChange={e => changeRow(i, field, e.target.value)} placeholder={field.startsWith("d") ? "—" : "0"} /></td>)}
-                      <td><button type="button" className="w-full rounded p-2 text-slate-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-30" disabled={rows.length === 1} onClick={() => setRows(previous => previous.filter((_, index) => i !== index))} aria-label={"Remove row " + (i + 1)}>×</button></td>
+                      <td><button type="button" className="w-full rounded p-2 text-slate-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-30" disabled={rows.length === 1} onClick={() => { records.clearStatus(); setRows(previous => previous.filter((_, index) => i !== index)); }} aria-label={"Remove row " + (i + 1)}>×</button></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <button className={buttonClass + " mt-3"} disabled={rows.length >= 500} onClick={() => setRows(previous => [...previous, emptyReading()])}>+ Add row</button>
+            <button className={buttonClass + " mt-3"} disabled={rows.length >= 500} onClick={() => { records.clearStatus(); setRows(previous => [...previous, emptyReading()]); }}>+ Add row</button>
             {invalid.length > 0 && <p role="alert" className="mt-3 text-sm text-red-700">Check row(s) {invalid.join(", ")}. X and Y must both be numbers; uncertainty must be nonnegative. Supported magnitudes: 10⁻¹⁰⁰ to 10¹⁰⁰, or zero.</p>}
             <details className="mt-4 border-t border-slate-200 pt-4">
               <summary className="cursor-pointer font-medium text-blue-700">Paste readings from Excel or CSV</summary>
@@ -135,10 +159,10 @@ export default function GraphPlotter() {
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <h2 className="mb-3 text-lg font-semibold text-slate-900">Graph settings</h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-slate-700 sm:col-span-2">Graph title<input className={inputClass + " mt-1"} value={title} maxLength={100} onChange={e => setTitle(e.target.value)} /></label>
-              <label className="block text-sm font-medium text-slate-700">X-axis (with unit)<input className={inputClass + " mt-1"} value={xLabel} maxLength={60} onChange={e => setXLabel(e.target.value)} /></label>
-              <label className="block text-sm font-medium text-slate-700">Y-axis (with unit)<input className={inputClass + " mt-1"} value={yLabel} maxLength={60} onChange={e => setYLabel(e.target.value)} /></label>
-              <label className="block text-sm font-medium text-slate-700 sm:col-span-2">Plot type<select className={inputClass + " mt-1"} value={mode} onChange={e => setMode(e.target.value)}><option value="fit">Scatter + linear best fit</option><option value="scatter">Scatter only</option><option value="connect">Connect points in input order</option></select></label>
+              <label className="block text-sm font-medium text-slate-700 sm:col-span-2">Graph title<input className={inputClass + " mt-1"} value={title} maxLength={100} onChange={e => { setTitle(e.target.value); records.clearStatus(); }} /></label>
+              <label className="block text-sm font-medium text-slate-700">X-axis (with unit)<input className={inputClass + " mt-1"} value={xLabel} maxLength={60} onChange={e => { setXLabel(e.target.value); records.clearStatus(); }} /></label>
+              <label className="block text-sm font-medium text-slate-700">Y-axis (with unit)<input className={inputClass + " mt-1"} value={yLabel} maxLength={60} onChange={e => { setYLabel(e.target.value); records.clearStatus(); }} /></label>
+              <label className="block text-sm font-medium text-slate-700 sm:col-span-2">Plot type<select className={inputClass + " mt-1"} value={mode} onChange={e => { setMode(e.target.value as GraphSnapshot["mode"]); records.clearStatus(); }}><option value="fit">Scatter + linear best fit</option><option value="scatter">Scatter only</option><option value="connect">Connect points in input order</option></select></label>
             </div>
           </section>
         </div>
@@ -150,9 +174,11 @@ export default function GraphPlotter() {
             </div>
             <div className="overflow-x-auto"><canvas ref={canvas} width={1600} height={1000} className="h-auto w-full rounded-lg border border-slate-200" role="img" aria-label={title + "; " + yLabel + " versus " + xLabel + "; " + (invalid.length ? "invalid observations" : points.length + " observations")} /></div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <button className={primaryClass} onClick={download} disabled={!valid}>Download PNG</button>
+              <button className={primaryClass} onClick={saveGraph} disabled={!valid}>Save to My Records</button>
+              <button className={buttonClass} onClick={download} disabled={!valid}>Download PNG</button>
               <button className={buttonClass} onClick={printGraph} disabled={!valid}>Print / Save PDF</button>
             </div>
+            <RecordStatus status={records.status}/>
           </section>
           {mode === "fit" && <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-live="polite">
             <h2 className="text-lg font-semibold text-slate-900">Linear regression</h2>

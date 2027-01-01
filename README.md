@@ -31,6 +31,7 @@ LabMate simplifies physics practical work and academic learning with laboratory 
 - Scientific Calculator
 - Unit Converter
 - Percentage Error Calculator
+- Automatic Graph Plotter (scatter plots, linear regression, optional uncertainty bars, PNG export and print-to-PDF)
 
 [Explore lab tools →](https://physics-labmate.web.app/tools)
 
@@ -122,6 +123,12 @@ The production files are generated in the `dist/` directory.
 npm run lint
 ```
 
+Graph calculation tests (Node.js 24+):
+
+```bash
+node --test tests/graph.test.mjs
+```
+
 ## 📂 Project Structure
 
 ```text
@@ -194,3 +201,4 @@ MIT — as declared by the project. A standalone LICENSE file is not currently i
 Made with ❤️ for physics students.
 
 </div>
+

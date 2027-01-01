@@ -5,9 +5,16 @@ import {
   ArrowLeftRight,
   Sigma,
   ChartColumn,
+  ChartLine,
 } from "lucide-react";
 
 export const tools = [
+  {
+    title: "Automatic Graph Plotter",
+    description: "Plot readings, calculate slope and intercept, and export graphs.",
+    icon: ChartLine,
+    path: "/tools/graph-plotter",
+  },
   {
     title: "Vernier Calculator",
     description: "Calculate readings using MSR, VSR and Least Count.",

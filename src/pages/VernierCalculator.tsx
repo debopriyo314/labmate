@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRecordSaver } from "../utils/useRecordSaver";
 
 import CalculatorCard from "../components/tools/CalculatorCard";
 import CalculatorHeader from "../components/tools/CalculatorHeader";
@@ -13,6 +14,7 @@ function VernierCalculator() {
   const [msr, setMsr] = useState("");
   const [vsr, setVsr] = useState("");
   const [leastCount, setLeastCount] = useState("0.01");
+  const records = useRecordSaver();
   const [result, setResult] = useState<number | null>(null);
 
   const calculateReading = () => {
@@ -28,6 +30,8 @@ function VernierCalculator() {
     );
 
     setResult(reading);
+    if (Number.isFinite(reading)) records.save({ kind: "calculation", tool: "vernier", title: "Vernier Calculator", detail: `MSR: ${msr} mm · VSR: ${vsr} · Least count: ${leastCount} mm`, result: `${reading.toFixed(2)} mm` });
+    else records.clearStatus();
   };
 
   const resetCalculator = () => {
@@ -35,6 +39,7 @@ function VernierCalculator() {
     setVsr("");
     setLeastCount("0.01");
     setResult(null);
+    records.clearStatus();
   };
 
   return (
@@ -78,7 +83,7 @@ function VernierCalculator() {
       </CalculatorCard>
 
       {result !== null && (
-       <ResultCard
+       <ResultCard recordStatus={records.status}
   formula="Reading = MSR + (VSR × Least Count)"
   calculation={`${msr} + (${vsr} × ${leastCount})`}
   resultContent={

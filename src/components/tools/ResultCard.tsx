@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
+import RecordStatus from "./RecordStatus";
+import type { SaveStatus } from "../../utils/useRecordSaver";
 
 type ResultCardProps = {
   title?: string;
   resultContent: ReactNode;
   formula: string;
   calculation: string;
+  recordStatus?: SaveStatus | null;
 };
 
 function ResultCard({
@@ -12,6 +15,7 @@ function ResultCard({
   resultContent,
   formula,
   calculation,
+  recordStatus = null,
 }: ResultCardProps) {
   return (
     <div className="mt-10 rounded-3xl border border-slate-200 bg-white p-8 shadow-lg">
@@ -32,6 +36,7 @@ function ResultCard({
 
         <p className="mt-2">{calculation}</p>
       </div>
+      <RecordStatus status={recordStatus}/>
     </div>
   );
 }

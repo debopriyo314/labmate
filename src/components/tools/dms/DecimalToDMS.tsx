@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRecordSaver } from "../../../utils/useRecordSaver";
 
 import CalculatorCard from "../CalculatorCard";
 import InputField from "../InputField";
@@ -10,6 +11,7 @@ import { decimalToDMS } from "../../../utils/calculations";
 function DecimalToDMS() {
   const [decimal, setDecimal] = useState("");
 
+  const records = useRecordSaver();
   const [result, setResult] = useState<{
     degrees: number;
     minutes: number;
@@ -25,11 +27,14 @@ function DecimalToDMS() {
     const converted = decimalToDMS(Number(decimal));
 
     setResult(converted);
+    if ([converted.degrees, converted.minutes, converted.seconds].every(Number.isFinite)) records.save({ kind: "calculation", tool: "dms", title: "Decimal → DMS", detail: `Decimal degrees: ${decimal}`, result: `${converted.degrees}° ${converted.minutes}′ ${converted.seconds.toFixed(2)}″` });
+    else records.clearStatus();
   };
 
   const reset = () => {
     setDecimal("");
     setResult(null);
+    records.clearStatus();
   };
 
   return (
@@ -49,7 +54,7 @@ function DecimalToDMS() {
       </CalculatorCard>
 
       {result && (
-        <ResultCard
+        <ResultCard recordStatus={records.status}
           formula="Decimal → DMS"
           calculation={`${decimal}°`}
           resultContent={

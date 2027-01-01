@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { evaluate } from "mathjs";
+import { useRecordSaver } from "../utils/useRecordSaver";
+import RecordStatus from "../components/tools/RecordStatus";
 
 const physicsConstants = {
   c: "299792458",
@@ -15,6 +17,7 @@ const physicsConstants = {
 };
 
 function ScientificCalculator() {
+  const records = useRecordSaver();
   const [expression, setExpression] = useState("0");
   const [physicsMode, setPhysicsMode] = useState(false);
   const [justCalculated, setJustCalculated] = useState(false);
@@ -47,6 +50,7 @@ function ScientificCalculator() {
   const isOperator = (v: string) => ["+", "-", "*", "/", "^", "%"].includes(v);
 
   const handleButtonClick = (value: string) => {
+    records.clearStatus();
     // Clear
     if (value === "C") {
       setExpression("0");
@@ -70,7 +74,9 @@ function ScientificCalculator() {
         exp = exp.replace(/tan\(([^()]*)\)/g, "tan($1 deg)");
 
         const result = evaluate(exp);
-        setExpression(result.toString());
+        const resultText = result.toString();
+        setExpression(resultText);
+        if (typeof result !== "number" || Number.isFinite(result)) records.save({ kind: "calculation", tool: "scientific", title: "Scientific Calculator", detail: expression, result: resultText });
         setJustCalculated(true);
       } catch {
         setExpression("Error");
@@ -174,6 +180,7 @@ if (physicsMode && value in physicsConstants) {
     </button>
   ))}
 </div>
+        <RecordStatus status={records.status} />
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRecordSaver } from "../utils/useRecordSaver";
 
 import CalculatorHeader from "../components/tools/CalculatorHeader";
 import CalculatorCard from "../components/tools/CalculatorCard";
@@ -11,6 +12,7 @@ import { calculatePercentageError } from "../utils/calculations";
 function PercentageErrorCalculator() {
   const [observed, setObserved] = useState("");
   const [accepted, setAccepted] = useState("");
+  const records = useRecordSaver();
   const [result, setResult] = useState<number | null>(null);
 
   const calculate = () => {
@@ -33,12 +35,15 @@ function PercentageErrorCalculator() {
     );
 
     setResult(error);
+    if (Number.isFinite(error)) records.save({ kind: "calculation", tool: "percentage-error", title: "Percentage Error", detail: `Observed: ${observed} · Accepted: ${accepted}`, result: `${error.toFixed(2)}%` });
+    else records.clearStatus();
   };
 
   const reset = () => {
     setObserved("");
     setAccepted("");
     setResult(null);
+    records.clearStatus();
   };
 
   return (
@@ -70,7 +75,7 @@ function PercentageErrorCalculator() {
       </CalculatorCard>
 
       {result !== null && (
-        <ResultCard
+        <ResultCard recordStatus={records.status}
           formula="Percentage Error = |Observed − Accepted| / Accepted × 100"
           calculation={`|${observed} - ${accepted}| ÷ ${accepted} × 100`}
           resultContent={

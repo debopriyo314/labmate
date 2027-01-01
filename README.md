@@ -70,7 +70,7 @@ Quickly find calculators, tools, the Formula Book, Materials, and other pages di
 
 ### 📊 Records
 
-A records interface prepared for future calculation history support.
+My Records stores completed calculator results and explicitly saved graphs and unit conversions on the current browser/device, with search, renaming, deletion, JSON backup/import, and graph reopening. No account is required. Data may be lost if browser storage is cleared; export a backup before changing devices.
 
 ---
 
@@ -119,10 +119,10 @@ The production files are generated in the `dist/` directory.
 npm run lint
 ```
 
-Graph calculation tests (Node.js 24+):
+Graph calculation and record-storage tests (Node.js 24+):
 
 ```bash
-node --test tests/graph.test.mjs
+node --test tests/graph.test.mjs tests/records.test.mjs
 ```
 
 ## 📂 Project Structure
@@ -160,7 +160,7 @@ src/
 - [x] Searchable Formula Book
 - [x] Semester-wise Materials library with Google Drive integration
 - [ ] Dark mode
-- [ ] Calculation history
+- [x] Local calculation history and saved graphs
 - [ ] Practical manuals
 - [ ] Favourite formulas
 - [ ] Expanded universal search

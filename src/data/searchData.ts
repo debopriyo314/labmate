@@ -59,6 +59,13 @@ export const searchData: SearchItem[] = [
 
   // Calculators
   {
+    id: "graph-plotter",
+    title: "Automatic Graph Plotter",
+    path: "/tools/graph-plotter",
+    type: "calculator",
+    keywords: ["graph", "plot", "scatter", "slope", "intercept", "regression", "best fit", "error bars", "chart", "csv", "experiment"],
+  },
+  {
     id: "vernier",
     title: "Vernier Caliper Calculator",
     path: "/tools/vernier",
@@ -132,3 +139,4 @@ export const searchData: SearchItem[] = [
     ],
   },
 ];
+

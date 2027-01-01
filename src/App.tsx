@@ -15,6 +15,7 @@ import DMSCalculator from "./pages/DMSCalculator";
 import UnitConverter from "./pages/UnitConverter";
 import ScientificCalculator from "./pages/ScientificCalculator";
 import PercentageErrorCalculator from "./pages/PercentageErrorCalculator";
+import GraphPlotter from "./pages/GraphPlotter";
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
           <Route path="/records" element={<Records />} />
 
           {/* Tools */}
+          <Route path="/tools/graph-plotter" element={<GraphPlotter />} />
           <Route
             path="/tools/vernier"
             element={<VernierCalculator />}
@@ -70,3 +72,4 @@ function App() {
 }
 
 export default App;
+

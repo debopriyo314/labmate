@@ -11,7 +11,7 @@ function DMSCalculator() {
   const [mode, setMode] = useState("decimal-to-dms");
 
   return (
-    <section className="mx-auto max-w-5xl px-6 pt-28 pb-16">
+    <section className="mx-auto max-w-5xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
       <CalculatorHeader
         title="📐 DMS Calculator"
         description="Convert and calculate Degree-Minute-Second values."

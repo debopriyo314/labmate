@@ -39,10 +39,10 @@ function FormulaCard({
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-lg">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 shadow-sm transition-all duration-300 hover:shadow-lg">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold text-slate-900">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
           {title}
         </h2>
 
@@ -59,7 +59,7 @@ function FormulaCard({
       </div>
 
       {/* Formula */}
-      <div className="mt-8 rounded-2xl bg-slate-50 py-8">
+      <div className="mt-5 overflow-x-auto rounded-xl bg-slate-50 py-6 px-2">
         <BlockMath math={formula} />
       </div>
 
@@ -74,8 +74,8 @@ function FormulaCard({
           Variables
         </h3>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200">
-          <table className="w-full">
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full min-w-[320px]">
             <thead className="bg-slate-100">
               <tr>
                 <th className="px-4 py-3 text-left">Symbol</th>

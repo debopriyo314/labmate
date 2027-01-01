@@ -15,10 +15,10 @@ const semesters = [
 
 export default function Materials() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-12">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-slate-900">Materials</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Materials</h1>
           <p className="mt-3 text-lg text-slate-600">
             Browse physics practicals and study resources by semester.
           </p>
@@ -57,3 +57,4 @@ export default function Materials() {
     </section>
   );
 }
+

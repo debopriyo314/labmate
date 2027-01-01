@@ -1,37 +1,8 @@
-import {
-  Calculator,
-  BookOpen,
-  BookMarked,
-  FolderOpen,
-} from "lucide-react";
+import { Calculator, BookMarked, LibraryBig, FolderOpen } from "lucide-react";
 
 export const features = [
-  {
-    title: "Lab Tools",
-    description:
-      "Vernier, Screw Gauge, DMS Calculator and more.",
-    icon: Calculator,
-    path: "/tools",
-  },
-  {
-    title: "Manuals",
-    description:
-      "Access laboratory manuals anytime.",
-    icon: BookOpen,
-    path: "/manuals",
-  },
-  {
-    title: "Formula Book",
-    description:
-      "Search important physics formulas instantly.",
-    icon: BookMarked,
-    path: "/formula-book",
-  },
-  {
-    title: "My Records",
-    description:
-      "Store observations and experiment results.",
-    icon: FolderOpen,
-    path: "/records",
-  },
+  { title: "Lab Tools", description: "Measurement, conversion and scientific calculators.", icon: Calculator, path: "/tools" },
+  { title: "Formula Book", description: "Find physics equations, definitions and SI units.", icon: BookMarked, path: "/formula-book" },
+  { title: "Materials", description: "Physics notes and practicals organized by semester.", icon: LibraryBig, path: "/materials" },
+  { title: "My Records", description: "Preview the planned calculation history workspace.", icon: FolderOpen, path: "/records" },
 ];

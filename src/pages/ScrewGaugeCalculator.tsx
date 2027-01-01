@@ -35,7 +35,7 @@ function ScrewGaugeCalculator() {
   };
 
   return (
-    <section className="mx-auto max-w-4xl px-6 pt-28 pb-16">
+    <section className="mx-auto max-w-4xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
 
       <div className="text-center">
         <h1 className="text-4xl font-bold text-slate-900">

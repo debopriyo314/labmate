@@ -72,10 +72,6 @@ Quickly find calculators, tools, the Formula Book, Materials, and other pages di
 
 A records interface prepared for future calculation history support.
 
-### 📄 Lab Manuals
-
-A dedicated page reserved for future laboratory manuals.
-
 ---
 
 ## 🛠 Tech Stack
@@ -151,7 +147,6 @@ src/
 │   ├── Tools.tsx
 │   ├── FormulaBook.tsx
 │   ├── Materials.tsx
-│   ├── Manuals.tsx
 │   └── Records.tsx
 ├── utils/
 ├── App.tsx

@@ -15,6 +15,7 @@ import UnitConverter from "./pages/UnitConverter";
 import ScientificCalculator from "./pages/ScientificCalculator";
 import PercentageErrorCalculator from "./pages/PercentageErrorCalculator";
 import GraphPlotter from "./pages/GraphPlotter";
+import PracticalReports from "./pages/PracticalReports";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
 
           {/* Tools */}
           <Route path="/tools/graph-plotter" element={<GraphPlotter />} />
+          <Route path="/tools/practical-reports" element={<PracticalReports />} />
           <Route
             path="/tools/vernier"
             element={<VernierCalculator />}

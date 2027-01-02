@@ -50,6 +50,14 @@ export const searchData: SearchItem[] = [
     keywords: ["records", "history", "saved", "recent"],
   },
 
+  {
+    id: "practical-reports",
+    title: "Practical Report Generator",
+    path: "/tools/practical-reports",
+    type: "page",
+    keywords: ["practical", "report", "experiment", "syllabus", "semester", "major", "pdf", "lab notebook"],
+  },
+
   // Calculators
   {
     id: "graph-plotter",

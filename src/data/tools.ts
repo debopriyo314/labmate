@@ -6,9 +6,16 @@ import {
   Sigma,
   ChartColumn,
   ChartLine,
+  FileText,
 } from "lucide-react";
 
 export const tools = [
+  {
+    title: "Practical Report Generator",
+    description: "Browse 106 major-paper practicals and create editable reports with PDF export.",
+    icon: FileText,
+    path: "/tools/practical-reports",
+  },
   {
     title: "Automatic Graph Plotter",
     description: "Plot readings, calculate slope and intercept, and export graphs.",

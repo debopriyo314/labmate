@@ -25,7 +25,7 @@ export async function printPractical(practical:Practical, report:Report, visuals
       if(!visuals.rows.length)append("p","[No observations entered]");
       if(visuals.graph){
         const figure=win.document.createElement("figure");img=win.document.createElement("img");img.alt=visuals.graphAlt||"Stopping potential versus frequency graph";img.src=visuals.graph;
-        const caption=win.document.createElement("figcaption");caption.textContent="Measured observations and fitted trend (where available).";
+        const caption=win.document.createElement("figcaption");caption.textContent=practical.kind==="computational"?"Computed values from entered test inputs.":"Measured observations and fitted trend (where available).";
         figure.append(img,caption);win.document.body.append(figure);
       }
     }else append("p",report[field].trim()||"[Not completed]");

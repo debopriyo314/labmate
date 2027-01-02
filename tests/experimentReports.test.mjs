@@ -6,7 +6,7 @@ const close=(a,b,r=1e-5)=>assert.ok(Math.abs(Number(a)-b)<=Math.abs(b)*r, a+" !=
 const draft=(parameters,rows)=>({parameters:parameters.map(String),rows:rows.map(row=>row.map(String)),notes:""});
 const metric=(analysis,name)=>analysis.metrics.find(x=>x[0]===name)?.[1];
 test("supported catalogue entries; empty readings never yield a result",()=>{
- assert.equal(Object.keys(t).length,35);
+ assert.equal(Object.keys(t).length,45);
  for(const [id,template] of Object.entries(t)){
   assert.ok(practicals.some(p=>p.id===id));
   const a=analyzeExperiment(template,newExperimentDraft(template));assert.equal(a.metrics.length,0);assert.ok(a.issue);

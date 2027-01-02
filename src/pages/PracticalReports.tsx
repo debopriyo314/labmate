@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FileText, Save, Printer, Download, Search, ChevronLeft } from "lucide-react";
 import { practicals } from "../data/practicals";
@@ -16,6 +16,12 @@ function Editor({ practical, onBack }: { practical: Practical; onBack: () => voi
   const [report, setReport] = useState(initial.report);
   const [status, setStatus] = useState(initial.message);
   const [dirty,setDirty] = useState(false);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
   function back() {
     if (!dirty || window.confirm("Leave this report? Unsaved changes will be lost.")) onBack();
   }
@@ -51,7 +57,7 @@ function Editor({ practical, onBack }: { practical: Practical; onBack: () => voi
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {reportFields.map(field => <label key={field} className={"block text-sm font-medium text-slate-700 " + (["theory","procedure","observations","calculations"].includes(field) ? "sm:col-span-2" : "")}>
           {fieldLabel(field, practical)}
-          <textarea rows={field==="observations"||field==="procedure" ? 5 : 3} className={control+" mt-1 resize-y"} value={report[field]} maxLength={24000} placeholder={field==="observations"?"Enter real readings / outputs and units…":"Add your notes…"} onChange={e=>{setReport(old=>({...old,[field]:e.target.value}));setDirty(true);setStatus("");}}/>
+          <textarea aria-label={fieldLabel(field, practical)} rows={field==="observations"||field==="procedure" ? 5 : 3} className={control+" mt-1 resize-y"} value={report[field]} maxLength={24000} placeholder={field==="observations"?"Enter real readings / outputs and units…":"Add your notes…"} onChange={e=>{setReport(old=>({...old,[field]:e.target.value}));setDirty(true);setStatus("");}}/>
         </label>)}
       </div>
       <div className="mt-6 flex flex-wrap gap-2">

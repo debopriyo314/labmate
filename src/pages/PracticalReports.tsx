@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { FileText, Save, Printer, Download, Search, ChevronLeft } from "lucide-react";
 import { practicals } from "../data/practicals";
 import type { Practical } from "../data/practicals";
+import ExperimentReport from "../components/tools/ExperimentReport";
+import { experimentTemplates } from "../utils/experimentReports";
 import PlanckReport from "../components/tools/PlanckReport";
 import { PLANCK_ID } from "../utils/planck";
 import { printPractical } from "../utils/printPractical";
@@ -70,6 +72,7 @@ export default function PracticalReports() {
   const [query,setQuery]=useState("");
   const [selected,setSelected]=useState<Practical|null>(null);
   const [manual,setManual]=useState(false);
+  const template=selected?experimentTemplates[selected.id]:undefined;
   const paperOptions = [...new Map(practicals.filter(p=>semester==="all"||String(p.semester)===semester).map(p=>[p.paper,p.paperTitle])).entries()];
   const visible = practicals.filter(p=>(semester==="all"||String(p.semester)===semester)&&(paper==="all"||p.paper===paper)&&[p.title,p.paper,p.paperTitle,p.kind].some(value=>value.toLowerCase().includes(query.trim().toLowerCase())));
   return <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -78,7 +81,7 @@ export default function PracticalReports() {
       <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Practical Report Generator</h1>
       <p className="mt-2 text-slate-600">University of Burdwan · Major Physics · Semesters I–VI</p>
     </header>
-    {selected ? selected.id===PLANCK_ID && !manual ? <PlanckReport key={selected.id} practical={selected} onBack={()=>setSelected(null)} onManual={()=>setManual(true)}/> : <Editor key={selected.id} practical={selected} onBack={()=>setSelected(null)}/> : <>
+    {selected ? selected.id===PLANCK_ID && !manual ? <PlanckReport key={selected.id} practical={selected} onBack={()=>setSelected(null)} onManual={()=>setManual(true)}/> : template && !manual ? <ExperimentReport key={selected.id} practical={selected} template={template} onBack={()=>setSelected(null)} onManual={()=>setManual(true)}/> : <Editor key={selected.id} practical={selected} onBack={()=>setSelected(null)}/> : <>
       <div className="mb-5 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-3">
         <label className="text-sm font-medium text-slate-700">Semester<select aria-label="Semester" className={control+" mt-1"} value={semester} onChange={e=>{setSemester(e.target.value);setPaper("all");}}><option value="all">All semesters</option>{[1,2,3,4,5,6].map(n=><option value={n} key={n}>Semester {n}</option>)}</select></label>
         <label className="text-sm font-medium text-slate-700">Major paper<select aria-label="Major paper" className={control+" mt-1"} value={paper} onChange={e=>setPaper(e.target.value)}><option value="all">All papers</option>{paperOptions.map(([code,title])=><option key={code} value={code}>{code} · {title}</option>)}</select></label>
@@ -87,11 +90,11 @@ export default function PracticalReports() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><p role="status" className="text-sm font-medium text-slate-600">{visible.length} of {practicals.length} practical entries</p><p className="text-xs text-slate-500">4 computational assignment groups counted as individual entries.</p></div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map(p=><button key={p.id} onClick={()=>{setSelected(p);setManual(false);}} className="group flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600">
-          <FileText className="mt-1 shrink-0 text-blue-600" size={22}/><span className="min-w-0"><span className="block text-xs font-medium text-slate-500">Sem {p.semester} · {p.paper} · {p.kind}</span><span className="mt-1 block font-semibold leading-snug text-slate-900">{p.title}</span><span className="mt-2 block text-xs font-semibold text-blue-700">{p.id===PLANCK_ID?"Automatic report →":"Open report →"}</span></span>
+          <FileText className="mt-1 shrink-0 text-blue-600" size={22}/><span className="min-w-0"><span className="block text-xs font-medium text-slate-500">Sem {p.semester} · {p.paper} · {p.kind}</span><span className="mt-1 block font-semibold leading-snug text-slate-900">{p.title}</span><span className="mt-2 block text-xs font-semibold text-blue-700">{(p.id===PLANCK_ID||experimentTemplates[p.id])?"Automatic report →":"Open report →"}</span></span>
         </button>)}
       </div>
       {!visible.length && <p className="rounded-xl bg-white p-6 text-slate-600">No matching practicals. Try another filter.</p>}
-      <p className="mt-6 text-xs leading-relaxed text-slate-500">Source: University of Burdwan CCFUP B.Sc. Physics syllabus, effective 2023–24, pages 9–73. Minor, SEC and multidisciplinary papers excluded. Automatic analysis is available for Planck’s constant; other experiments use editable drafts.</p>
+      <p className="mt-6 text-xs leading-relaxed text-slate-500">Source: University of Burdwan CCFUP B.Sc. Physics syllabus, effective 2023–24, pages 9–73. Minor, SEC and multidisciplinary papers excluded. Automatic analysis is available for six experiments; other entries use editable drafts.</p>
     </>}
   </section>;
 }

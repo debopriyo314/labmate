@@ -94,7 +94,7 @@ export default function PracticalReports() {
         </button>)}
       </div>
       {!visible.length && <p className="rounded-xl bg-white p-6 text-slate-600">No matching practicals. Try another filter.</p>}
-      <p className="mt-6 text-xs leading-relaxed text-slate-500">Source: University of Burdwan CCFUP B.Sc. Physics syllabus, effective 2023–24, pages 9–73. Minor, SEC and multidisciplinary papers excluded. Automatic analysis is available for {Object.keys(experimentTemplates).length+1} entries (some cover a specific method or part of an entry); other entries use editable drafts.</p>
+      <p className="mt-6 text-xs leading-relaxed text-slate-500">Source: University of Burdwan CCFUP B.Sc. Physics syllabus, effective 2023–24, pages 9–73. Minor, SEC and multidisciplinary papers excluded. Automatic report support: {Object.keys(experimentTemplates).length+1} of {practicals.length} entries. Some templates cover specific methods or selected parts of grouped assignments. Editable manual drafts remain available for all entries.</p>
     </>}
   </section>;
 }

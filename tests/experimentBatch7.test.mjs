@@ -1,0 +1,22 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {experimentTemplates as templates,analyzeExperiment,buildExperimentReport,experimentTable,newExperimentDraft} from "../src/utils/experimentReports.ts";
+const draft=rows=>({parameters:[],rows:rows.map(row=>row.map(String)),notes:""});
+const a=(id,rows)=>analyzeExperiment(templates["PHYS1011-"+id],draft(rows));
+const metric=(r,k)=>{assert.equal(r.issue,undefined);return r.metrics.find(([key])=>key===k)?.[1];};
+const near=(x,y)=>assert.ok(Math.abs(Number(x)-y)<1e-10*Math.max(1,Math.abs(y)),x+" != "+y);
+test("factorial includes zero and keeps exact 18! table value",()=>{
+ const r=a("01",[[0],[5],[18]]);assert.deepEqual(r.rows,[[0,1],[5,120],[18,6402373705728000]]);
+ assert.equal(experimentTable(templates["PHYS1011-01"],r).rows[2][1],"6402373705728000");
+ assert.ok(a("01",[[-1]]).issue);assert.ok(a("01",[[19]]).issue);assert.ok(a("01",[[1.5]]).issue);
+});
+test("sum of squares loop agrees with formula including empty sum",()=>assert.deepEqual(a("02",[[0],[5],[10000]]).rows,[[0,0,0],[5,55,55],[10000,333383335000,333383335000]]));
+test("sphere area and volume use floating point division",()=>{const r=a("03",[[0],[2]]);near(r.rows[1][1],16*Math.PI);near(r.rows[1][2],32*Math.PI/3);assert.ok(a("03",[[-2]]).issue);});
+test("Fibonacci uses zero-based sequence and handles one term",()=>{const r=a("04",[[1],[7]]);assert.equal(r.rows[0][1],0);assert.match(r.result,/0, 1, 1, 2, 3, 5, 8/);assert.ok(a("04",[[0]]).issue);});
+test("sine Taylor recurrence, radians and finite sum error",()=>{const r=a("05",[[1,2],[Math.PI/2,20]]);near(r.rows[0][2],5/6);near(r.rows[1][2],1);assert.ok(r.graph);assert.ok(a("05",[[1,0]]).issue);});
+test("cosine Taylor recurrence and one-term case",()=>{const r=a("06",[[2,1],[Math.PI,20]]);near(r.rows[0][2],1);near(r.rows[1][2],-1);});
+test("exponential Taylor recurrence for positive and negative x",()=>{const r=a("07",[[1,3],[-2,40]]);near(r.rows[0][2],2.5);near(r.rows[1][2],Math.exp(-2));});
+test("insertion sort keeps duplicates, zero and negatives",()=>{const r=a("08",[[5],[-2],[5],[0]]);assert.equal(r.result,"Ascending: -2, 0, 5, 5\nDescending: 5, 5, 0, -2");});
+test("parity treats zero as even and negative odd correctly",()=>{const r=a("09",[[0],[-3],[4],[-2],[5]]);assert.equal(r.result,"Even: 0, 4, -2\nOdd: -3, 5");assert.equal(metric(r,"Even count"),"3");});
+test("extrema scan initializes from first value",()=>{const r=a("10",[[-5],[-3],[-9]]);assert.equal(metric(r,"Maximum"),"-3");assert.equal(metric(r,"Minimum"),"-9");assert.equal(metric(a("10",[[7]]),"Maximum"),"7");});
+test("computational reports include reference algorithm, no sample values or fake execution",()=>{for(let n=1;n<=10;n++){const t=templates["PHYS1011-"+String(n).padStart(2,"0")];const empty=analyzeExperiment(t,newExperimentDraft(t));assert.ok(empty.issue);assert.equal(empty.rows.length,0);const report=buildExperimentReport(t,newExperimentDraft(t));assert.match(report.procedure,/Reference algorithm \(pseudocode\)/);assert.match(report.precautions,/not a measured experiment/);}});

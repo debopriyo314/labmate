@@ -1,3 +1,4 @@
+import { batch7Templates } from "./experimentBatch7.ts";
 import { batch6Templates } from "./experimentBatch6.ts";
 import { batch5Templates } from "./experimentBatch5.ts";
 import { batch4Templates } from "./experimentBatch4.ts";
@@ -14,7 +15,7 @@ type Result = {metrics:[string,string][]; calculation:string; result:string; gra
 export type Template = {
   id:string; title:string; assumption:string; aim:string; apparatus:string; theory:string; formula:string; precautions:string;
   parameters:Input[]; columns:Input[]; computed:string[]; derive:(row:number[])=>number[];
-  minRows:number; analyze:(rows:number[][],parameters:number[])=>Result;
+  algorithm?:string; minRows:number; analyze:(rows:number[][],parameters:number[])=>Result;
 };
 const f = formatNumber;
 const deg = (angle:number)=>angle*Math.PI/180;
@@ -114,7 +115,7 @@ const templates:Template[] = [
     return {metrics:[["Fitted slope",f(fit.slope)],["Intercept",f(fit.intercept)],["R²",f(fit.r2??0)]],calculation:fitText(fit)+"\nCompare the linear trend and intercept with the ideal model, considering instrument background and uncertainty.",result:"The fitted intensity–cos²θ slope is "+f(fit.slope)+", with intercept "+f(fit.intercept)+" and R² = "+f(fit.r2??0)+".",graph:plot};}
 }
 ];
-export const experimentTemplates=Object.fromEntries([...templates,...batch2Templates,...batch3Templates,...batch4Templates,...batch5Templates,...batch6Templates].map(t=>[t.id,t])) as Record<string,Template|undefined>;
+export const experimentTemplates=Object.fromEntries([...templates,...batch2Templates,...batch3Templates,...batch4Templates,...batch5Templates,...batch6Templates,...batch7Templates].map(t=>[t.id,t])) as Record<string,Template|undefined>;
 export const MAX_EXPERIMENT_ROWS=60;
 export function newExperimentDraft(t:Template):ExperimentDraft{return {parameters:t.parameters.map(()=>""),rows:Array.from({length:Math.max(4,t.minRows)},()=>t.columns.map(()=>"")),notes:""};}
 function parse(input:string,field:Input){
@@ -125,28 +126,28 @@ function parse(input:string,field:Input){
 }
 export function analyzeExperiment(t:Template,draft:ExperimentDraft){
   const errors:string[]=[];
-  const parameters=t.parameters.map((field,i)=>{const n=parse(draft.parameters[i]??"",field);if(!Number.isFinite(n))errors.push("Check "+field.label+". Enter a valid value within the physical range.");return n;});
+  const parameters=t.parameters.map((field,i)=>{const n=parse(draft.parameters[i]??"",field);if(!Number.isFinite(n))errors.push("Check "+field.label+". Enter a valid value within the allowed range.");return n;});
   const rows:number[][]=[];
   draft.rows.forEach((row,i)=>{
     if(row.every(v=>!v.trim()))return;
     const nums=t.columns.map((field,j)=>parse(row[j]??"",field));
-    if(!nums.every(Number.isFinite)){errors.push("Row "+(i+1)+": check all measurements and units.");return;}
+    if(!nums.every(Number.isFinite)){errors.push("Row "+(i+1)+": check all "+(t.algorithm?"input values.":"measurements and units."));return;}
     const derived=t.derive(nums);
     if(!derived.every(Number.isFinite)){errors.push("Row "+(i+1)+": measurements are incompatible with this model.");return;}
     rows.push([...nums,...derived]);
   });
   let result:Result;
   if(errors.length)result=incomplete("Correct all invalid or missing inputs before calculating.");
-  else if(rows.length<t.minRows)result=incomplete("Enter at least "+t.minRows+" complete observation"+(t.minRows===1?"":"s")+".");
+  else if(rows.length<t.minRows)result=incomplete("Enter at least "+t.minRows+" complete "+(t.algorithm?(t.minRows===1?"input row":"input rows"):"observation"+(t.minRows===1?"":"s"))+".");
   else result=t.analyze(rows,parameters);
   return {rows,parameters,errors,...result};
 }
 export type ExperimentAnalysis=ReturnType<typeof analyzeExperiment>;
-export function experimentTable(t:Template,a:ExperimentAnalysis){return {headers:[...t.columns.map(c=>c.label),...t.computed],rows:a.rows.map(r=>r.map(f))};}
+export function experimentTable(t:Template,a:ExperimentAnalysis){return {headers:[...t.columns.map(c=>c.label),...t.computed],rows:a.rows.map(r=>r.map(t.algorithm?x=>Number.isSafeInteger(x)?String(x):String(Number(x.toPrecision(12))):f))};}
 export function buildExperimentReport(t:Template,draft:ExperimentDraft,a=analyzeExperiment(t,draft)):Report{
   const table=experimentTable(t,a);
   const constants=t.parameters.map((p,i)=>p.label+" = "+(draft.parameters[i]||"[Not entered]")).join("\n");
-  return {aim:t.aim,apparatus:t.apparatus,theory:t.theory,formula:t.formula,procedure:"Model: "+t.assumption+"\nData analysis: enter recorded observations, calculate derived quantities using the stated model and review the result. "+(draft.notes.trim()?"\nSupervised lab notes:\n"+draft.notes.trim():"\nAdd your instructor-approved apparatus-specific method."),
+  return {aim:t.aim,apparatus:t.apparatus,theory:t.theory,formula:t.formula,procedure:t.algorithm?"Reference algorithm (pseudocode):\n"+t.algorithm+(draft.notes.trim()?"\nStudent notes / implementation:\n"+draft.notes.trim():"\nAdd your own implementation and verified output if required."):"Model: "+t.assumption+"\nData analysis: enter recorded observations, calculate derived quantities using the stated model and review the result. "+(draft.notes.trim()?"\nSupervised lab notes:\n"+draft.notes.trim():"\nAdd your instructor-approved apparatus-specific method."),
     observations:(constants?constants+"\n\n":"")+[table.headers.join("\t"),...table.rows.map(r=>r.join("\t"))].join("\n"),calculations:a.calculation,result:a.result,precautions:t.precautions};
 }
 const storageKey=(t:Template)=>"labmate.automated-report.v1."+t.id;

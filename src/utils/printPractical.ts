@@ -2,7 +2,7 @@ import type { Practical } from "../data/practicals";
 import { fieldLabel, reportFields } from "./practicalReports";
 import type { Report } from "./practicalReports";
 
-export type ReportVisuals = {headers:string[]; rows:string[][]; graph?:string};
+export type ReportVisuals = {headers:string[]; rows:string[][]; graph?:string; details?:string; graphAlt?:string};
 export async function printPractical(practical:Practical, report:Report, visuals?:ReportVisuals) {
   const win=window.open("","_blank","width=900,height=800");
   if (!win) throw new Error("Allow pop-ups to print or save as PDF.");
@@ -17,13 +17,14 @@ export async function printPractical(practical:Practical, report:Report, visuals
   for(const field of reportFields){
     append("h2",fieldLabel(field,practical));
     if(field==="observations" && visuals){
+      if(visuals.details)append("p",visuals.details);
       const table=win.document.createElement("table"), head=table.createTHead().insertRow(), body=table.createTBody();
       for(const header of visuals.headers){const th=win.document.createElement("th");th.textContent=header;head.append(th);}
       for(const row of visuals.rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value;}
       win.document.body.append(table);
       if(!visuals.rows.length)append("p","[No observations entered]");
       if(visuals.graph){
-        const figure=win.document.createElement("figure");img=win.document.createElement("img");img.alt="Stopping potential versus frequency graph";img.src=visuals.graph;
+        const figure=win.document.createElement("figure");img=win.document.createElement("img");img.alt=visuals.graphAlt||"Stopping potential versus frequency graph";img.src=visuals.graph;
         const caption=win.document.createElement("figcaption");caption.textContent="Measured observations and fitted trend (where available).";
         figure.append(img,caption);win.document.body.append(figure);
       }

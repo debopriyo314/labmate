@@ -1,3 +1,4 @@
+import { batch6Templates } from "./experimentBatch6.ts";
 import { batch5Templates } from "./experimentBatch5.ts";
 import { batch4Templates } from "./experimentBatch4.ts";
 import { batch3Templates } from "./experimentBatch3.ts";
@@ -113,7 +114,7 @@ const templates:Template[] = [
     return {metrics:[["Fitted slope",f(fit.slope)],["Intercept",f(fit.intercept)],["R²",f(fit.r2??0)]],calculation:fitText(fit)+"\nCompare the linear trend and intercept with the ideal model, considering instrument background and uncertainty.",result:"The fitted intensity–cos²θ slope is "+f(fit.slope)+", with intercept "+f(fit.intercept)+" and R² = "+f(fit.r2??0)+".",graph:plot};}
 }
 ];
-export const experimentTemplates=Object.fromEntries([...templates,...batch2Templates,...batch3Templates,...batch4Templates,...batch5Templates].map(t=>[t.id,t])) as Record<string,Template|undefined>;
+export const experimentTemplates=Object.fromEntries([...templates,...batch2Templates,...batch3Templates,...batch4Templates,...batch5Templates,...batch6Templates].map(t=>[t.id,t])) as Record<string,Template|undefined>;
 export const MAX_EXPERIMENT_ROWS=60;
 export function newExperimentDraft(t:Template):ExperimentDraft{return {parameters:t.parameters.map(()=>""),rows:Array.from({length:Math.max(4,t.minRows)},()=>t.columns.map(()=>"")),notes:""};}
 function parse(input:string,field:Input){
